@@ -1,0 +1,1949 @@
+/* ==========================================================================
+   ROSA ELVIRA — UN JARDÍN DE AMOR PARA MAMÁ
+   Editorial Floral Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Paleta Oficial */
+  --rose-pastel: #F8DDE5;
+  --rose-dusty: #E8B5C4;
+  --rose-deep: #B85C7A;
+  --floral-wine: #873B59;
+  --floral-wine-dark: #5A2239;
+  --champagne: #F5E6D3;
+  --ivory: #FFF9F5;
+  --gold-soft: #C9A46A;
+  --gold-light: #E6CE9E;
+
+  /* Texto y superficies */
+  --text-dark: #432431;
+  --text-muted: #704B5A;
+  --surface-glass: rgba(255, 249, 245, 0.86);
+  --shadow-soft: 0 18px 48px rgba(135, 59, 89, 0.12);
+  --shadow-luxe: 0 28px 70px rgba(90, 34, 57, 0.18);
+
+  /* Tipografías */
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Espaciado y radios */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   BASE & RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background-color: var(--ivory);
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.cover-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   AMBIENT FALLING PETALS LAYER
+   ========================================================================== */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -10%;
+  border-radius: 65% 35% 70% 30% / 55% 45% 55% 45%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFall var(--fall-duration, 14s) linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(var(--petal-scale, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 38px), 50vh, 0) rotate(170deg) scale(var(--petal-scale, 1));
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 38px) * -0.6), 112vh, 0) rotate(350deg) scale(var(--petal-scale, 1));
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   ROMANTIC LETTER-OPENING CURTAIN TRANSITION
+   ========================================================================== */
+.gift-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.gift-curtain.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.gift-curtain__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(135deg, #FFF9F5 0%, #F8DDE5 55%, #F5E6D3 100%);
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+  box-shadow: 0 0 40px rgba(135, 59, 89, 0.2);
+}
+
+.gift-curtain__panel--top {
+  top: 0;
+  border-bottom: 1.5px solid rgba(201, 164, 106, 0.55);
+  transform: translateY(-100%);
+}
+
+.gift-curtain__panel--bottom {
+  bottom: 0;
+  border-top: 1.5px solid rgba(201, 164, 106, 0.55);
+  transform: translateY(100%);
+}
+
+.gift-curtain.is-closing .gift-curtain__panel--top,
+.gift-curtain.is-closing .gift-curtain__panel--bottom {
+  transform: translateY(0);
+}
+
+.gift-curtain.is-opening .gift-curtain__panel--top {
+  transform: translateY(-102%);
+}
+
+.gift-curtain.is-opening .gift-curtain__panel--bottom {
+  transform: translateY(102%);
+}
+
+.gift-curtain__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  filter: drop-shadow(0 8px 20px rgba(90, 34, 57, 0.32));
+}
+
+.gift-curtain.is-closing .gift-curtain__seal {
+  transform: translate(-50%, -50%) scale(1.06);
+  opacity: 1;
+}
+
+.gift-curtain.is-opening .gift-curtain__seal {
+  transform: translate(-50%, -50%) scale(1.45);
+  opacity: 0;
+}
+
+.wax-seal-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   FLOATING NAVIGATION
+   ========================================================================== */
+.garden-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: rgba(255, 249, 245, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201, 164, 106, 0.25);
+  transform: translateY(-110%);
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.garden-nav.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.garden-nav__inner {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 0.72rem clamp(1.1rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.garden-nav__brand {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--floral-wine);
+  white-space: nowrap;
+}
+
+.garden-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.garden-nav__links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: relative;
+  padding-block: 0.25rem;
+  transition: color 0.3s ease;
+}
+
+.garden-nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--rose-deep));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.garden-nav__links a:hover,
+.garden-nav__links a.is-active {
+  color: var(--floral-wine);
+}
+
+.garden-nav__links a:hover::after,
+.garden-nav__links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.garden-nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+}
+
+.garden-nav__toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: var(--floral-wine);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   SHARED EDITORIAL HEADINGS & SEPARATORS
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--floral-wine);
+  letter-spacing: 0.01em;
+}
+
+.section-intro {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 1.24rem);
+  color: var(--text-muted);
+}
+
+.floral-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.floral-separator span {
+  width: clamp(46px, 9vw, 86px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+}
+
+.floral-separator__svg {
+  width: 48px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECCIÓN 1: PORTADA — UNA ENTRADA INOLVIDABLE
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.1rem, 4vw, 2.5rem);
+  overflow: hidden;
+  background-color: var(--floral-wine-dark);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: -4%;
+  background-image: url('../assets/hero-roses-bg.svg');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  animation: heroSlowBreathe 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroSlowBreathe {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(0, -1.2%, 0);
+  }
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(90, 34, 57, 0.34) 0%, rgba(56, 17, 34, 0.62) 78%),
+    linear-gradient(180deg, rgba(56, 17, 34, 0.25) 0%, rgba(56, 17, 34, 0.5) 100%);
+}
+
+.hero__sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  width: var(--size, 5px);
+  height: var(--size, 5px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF9F5 0%, #E6CE9E 55%, transparent 100%);
+  box-shadow: 0 0 12px rgba(230, 206, 158, 0.85);
+  animation: sparkleTwinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+/* Delicate Gold Corner Frame */
+.hero__frame {
+  position: absolute;
+  inset: clamp(14px, 3vw, 34px);
+  pointer-events: none;
+  z-index: 3;
+  border: 1px solid rgba(201, 164, 106, 0.32);
+  border-radius: 18px;
+}
+
+.corner-ornament {
+  position: absolute;
+  width: clamp(58px, 9vw, 106px);
+  height: clamp(58px, 9vw, 106px);
+}
+
+.corner-ornament--tl { top: -2px; left: -2px; }
+.corner-ornament--tr { top: -2px; right: -2px; transform: scaleX(-1); }
+.corner-ornament--bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+.corner-ornament--br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
+
+.hero__content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 860px;
+  padding: clamp(2rem, 5vw, 3.6rem) clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 50%, rgba(58, 20, 38, 0.42), rgba(58, 20, 38, 0.16));
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: heroContentEnter 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.25rem;
+}
+
+.hero__quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2.35vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ivory);
+  text-shadow: 0 2px 18px rgba(34, 10, 22, 0.55);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.hero__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-block: clamp(1.25rem, 2.8vw, 1.9rem);
+}
+
+.divider-line {
+  width: clamp(50px, 12vw, 115px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.divider-rose {
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  text-shadow: 0 0 12px rgba(201, 164, 106, 0.7);
+}
+
+.hero__name {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 8.2vw, 6.2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--ivory);
+  text-shadow:
+    0 4px 26px rgba(36, 10, 23, 0.65),
+    0 0 32px rgba(201, 164, 106, 0.42);
+  margin-bottom: 0.9rem;
+}
+
+.hero__subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--champagne);
+  text-shadow: 0 2px 14px rgba(34, 10, 22, 0.55);
+  margin-bottom: clamp(1.9rem, 4vw, 2.75rem);
+}
+
+/* Central Gift Button */
+.btn-gift {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.08rem 2.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF9F5 0%, #F8DDE5 48%, #F5E6D3 100%);
+  color: var(--floral-wine);
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 1.6vw, 0.94rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--gold-soft);
+  box-shadow:
+    0 14px 36px rgba(32, 9, 20, 0.42),
+    0 0 0 6px rgba(248, 221, 229, 0.16);
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.btn-gift__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 0.85s ease;
+}
+
+.btn-gift:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 20px 44px rgba(32, 9, 20, 0.52),
+    0 0 0 8px rgba(201, 164, 106, 0.25);
+}
+
+.btn-gift:hover .btn-gift__glow {
+  transform: translateX(130%);
+}
+
+.btn-gift:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-gift__text {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   SECCIÓN 2: EL JARDÍN DE MAMÁ
+   ========================================================================== */
+.garden {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(248, 221, 229, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(245, 230, 211, 0.72) 0%, transparent 48%),
+    var(--ivory);
+}
+
+.garden__container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Discreet Animated Butterflies */
+.butterfly {
+  position: absolute;
+  width: clamp(44px, 5vw, 62px);
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.butterfly--left {
+  top: 14%;
+  left: 6%;
+  animation: butterflyDriftLeft 16s ease-in-out infinite;
+}
+
+.butterfly--right {
+  bottom: 14%;
+  right: 7%;
+  animation: butterflyDriftRight 19s ease-in-out infinite;
+}
+
+.butterfly .wing-left,
+.butterfly .wing-right {
+  transform-origin: 32px 26px;
+}
+
+.butterfly .wing-left {
+  animation: wingFlapLeft 0.55s ease-in-out infinite alternate;
+}
+
+.butterfly .wing-right {
+  animation: wingFlapRight 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes wingFlapLeft {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.55); }
+}
+
+@keyframes wingFlapRight {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.55); }
+}
+
+@keyframes butterflyDriftLeft {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  50% { transform: translate3d(26px, -22px, 0) rotate(8deg); }
+}
+
+@keyframes butterflyDriftRight {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(6deg); }
+  50% { transform: translate3d(-28px, -18px, 0) rotate(-8deg); }
+}
+
+.garden__card {
+  max-width: 840px;
+  margin-inline: auto;
+  padding: clamp(2.2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 3.8rem);
+  background: var(--surface-glass);
+  border: 1px solid rgba(201, 164, 106, 0.38);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  position: relative;
+}
+
+.garden__card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(232, 181, 196, 0.45);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.garden__crest {
+  width: 170px;
+  margin: 0 auto 1.4rem;
+}
+
+.garden__lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.3vw, 1.52rem);
+  line-height: 1.75;
+  color: var(--text-dark);
+  margin-bottom: 2.2rem;
+}
+
+.garden__highlight {
+  position: relative;
+  padding: clamp(1.6rem, 3.5vw, 2.3rem) clamp(1.3rem, 3.5vw, 2.4rem);
+  background: linear-gradient(135deg, rgba(248, 221, 229, 0.55) 0%, rgba(245, 230, 211, 0.65) 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(201, 164, 106, 0.45);
+}
+
+.garden__highlight-mark {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 3.4rem;
+  line-height: 0.6;
+  color: var(--gold-soft);
+  margin-bottom: 0.4rem;
+}
+
+.garden__highlight-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.5vw, 1.65rem);
+  line-height: 1.55;
+  color: var(--floral-wine);
+}
+
+.garden__highlight-text strong {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--floral-wine);
+  border-bottom: 2px solid var(--gold-soft);
+}
+
+.garden__highlight-heart {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--rose-deep);
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   SECCIÓN 3: GALERÍA FOTOGRÁFICA — CUATRO RECUERDOS, UN SOLO AMOR
+   ========================================================================== */
+.gallery {
+  background: linear-gradient(180deg, var(--ivory) 0%, #FDF2F5 50%, var(--ivory) 100%);
+}
+
+/* Protagonista: mama3.jpg (Rosa Elvira sola) */
+.featured-portrait {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: clamp(2.4rem, 5vw, 4.2rem) clamp(1.25rem, 4vw, 3.5rem);
+  margin-bottom: clamp(3rem, 6vw, 4.75rem);
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 106, 0.48);
+  box-shadow: var(--shadow-luxe);
+  background: linear-gradient(145deg, #FFF9F5 0%, #F8DDE5 55%, #F5E6D3 100%);
+}
+
+/* Soft-focus rose backdrop behind the frame — never over her face */
+.featured-portrait__backdrop {
+  position: absolute;
+  inset: -12%;
+  background-image: url('../assets/hero-roses-bg.svg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.1);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.featured-portrait__inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.featured-portrait__kicker {
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  color: var(--rose-deep);
+  margin-bottom: 0.35rem;
+}
+
+.featured-portrait__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--floral-wine);
+  margin-bottom: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.featured-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.featured-frame__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(500px, 92%);
+  aspect-ratio: 2 / 3;
+  transform: translate(-50%, -56%);
+  border-radius: 28px;
+  background: radial-gradient(circle, rgba(201, 164, 106, 0.32) 0%, rgba(248, 221, 229, 0.25) 55%, transparent 75%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.featured-frame__btn {
+  position: relative;
+  width: min(440px, 100%);
+  aspect-ratio: 2 / 3;
+  padding: 12px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #FFF9F5 0%, #F5E6D3 50%, #F8DDE5 100%);
+  border: 2px solid var(--gold-soft);
+  box-shadow:
+    0 24px 56px rgba(90, 34, 57, 0.22),
+    0 0 0 8px rgba(255, 249, 245, 0.65);
+  overflow: hidden;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.featured-frame__border {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201, 164, 106, 0.55);
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.featured-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-frame__btn:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 32px 68px rgba(90, 34, 57, 0.28),
+    0 0 0 10px rgba(201, 164, 106, 0.22);
+}
+
+.featured-frame__btn:hover .featured-frame__img {
+  transform: scale(1.035);
+}
+
+.featured-portrait__caption {
+  margin-top: 1.9rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.08rem, 2.2vw, 1.34rem);
+  line-height: 1.65;
+  color: var(--floral-wine);
+  max-width: 620px;
+}
+
+/* Complementary 3-Photo Row: mama1.jpg, mama2.jpg, mama4.jpg */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.8vw, 2.25rem);
+  align-items: start;
+}
+
+.memory-card {
+  background: var(--ivory);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  border: 1px solid rgba(201, 164, 106, 0.34);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.memory-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-luxe);
+}
+
+.memory-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--champagne);
+}
+
+.memory-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respectful framing for each real photo so faces are never clipped */
+.memory-card__img--mama1 { object-position: center 15%; }
+.memory-card__img--mama2 { object-position: center 18%; }
+.memory-card__img--mama4 { object-position: center 20%; }
+
+.memory-card:hover .memory-card__img {
+  transform: scale(1.045);
+}
+
+.photo-zoom-pill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 249, 245, 0.92);
+  color: var(--floral-wine);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201, 164, 106, 0.55);
+  box-shadow: 0 6px 18px rgba(58, 20, 38, 0.18);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.photo-trigger:hover .photo-zoom-pill,
+.photo-trigger:focus-visible .photo-zoom-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.memory-card__caption {
+  padding: 1.1rem 0.55rem 0.45rem;
+  text-align: center;
+}
+
+.memory-card__tag {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--rose-deep);
+  margin-bottom: 0.35rem;
+}
+
+.memory-card__caption p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Graceful missing-photo placeholder (only if an image fails to load) */
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--rose-pastel), var(--champagne));
+  color: var(--floral-wine);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   SECCIÓN 4: CARTA PRINCIPAL — PALABRAS QUE NACEN DEL CORAZÓN
+   ========================================================================== */
+.letter-section {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(248, 221, 229, 0.6) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(245, 230, 211, 0.7) 0%, transparent 50%),
+    #FCF4F0;
+}
+
+.letter-section__container {
+  max-width: 860px;
+}
+
+.letter-envelope {
+  position: relative;
+  perspective: 1200px;
+}
+
+.letter-envelope__flap {
+  position: relative;
+  height: 54px;
+  margin-bottom: -26px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-envelope__seal {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 30%, #E6CE9E 0%, #C9A46A 62%, #9A7640 100%);
+  color: var(--ivory);
+  font-size: 1.35rem;
+  box-shadow: 0 10px 26px rgba(90, 34, 57, 0.25);
+  border: 2px solid rgba(255, 249, 245, 0.7);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-envelope.is-visible .letter-envelope__seal {
+  transform: scale(1) rotate(0deg);
+}
+
+.letter-paper {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 249, 245, 0.98) 0%, rgba(255, 250, 246, 0.98) 100%);
+  border: 1.5px solid rgba(201, 164, 106, 0.52);
+  border-radius: var(--radius-md);
+  padding: clamp(2.8rem, 6vw, 4.6rem) clamp(1.5rem, 6vw, 4.4rem);
+  box-shadow:
+    var(--shadow-luxe),
+    inset 0 0 0 10px rgba(248, 221, 229, 0.22);
+  transform-origin: top center;
+  transform: rotateX(10deg) translateY(20px);
+  opacity: 0.4;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.letter-envelope.is-visible .letter-paper {
+  transform: rotateX(0deg) translateY(0);
+  opacity: 1;
+}
+
+.letter-paper__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(201, 164, 106, 0.35);
+}
+
+.letter-paper__date {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--rose-deep);
+}
+
+.letter-paper__ornament {
+  font-size: 1.45rem;
+  color: var(--gold-soft);
+}
+
+.letter-paper__body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.9vw, 1.22rem);
+  line-height: 1.92;
+  color: var(--text-dark);
+}
+
+.letter-paper__body p {
+  margin-bottom: 1.45rem;
+}
+
+.letter-highlight {
+  background: linear-gradient(120deg, rgba(248, 221, 229, 0.65) 0%, rgba(245, 230, 211, 0.72) 100%);
+  color: var(--floral-wine);
+  font-style: italic;
+  font-weight: 600;
+  padding: 0.08em 0.35em;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.letter-highlight--grand {
+  background: linear-gradient(120deg, rgba(248, 221, 229, 0.85) 0%, rgba(230, 206, 158, 0.5) 100%);
+  border-bottom: 1.5px solid var(--gold-soft);
+}
+
+.letter-ribbon {
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--rose-deep);
+  margin-block: 1.6rem !important;
+  padding-block: 0.45rem;
+}
+
+.letter-ribbon span {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--gold-soft);
+  vertical-align: middle;
+  margin-inline: 0.35rem;
+}
+
+.letter-mini-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-block: 1.8rem;
+}
+
+.letter-mini-divider span {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+}
+
+.letter-mini-divider em {
+  font-style: normal;
+  color: var(--rose-deep);
+  font-size: 0.95rem;
+}
+
+.letter-callout {
+  padding: 1.2rem 1.5rem;
+  border-left: 3px solid var(--gold-soft);
+  background: rgba(248, 221, 229, 0.28);
+  border-radius: 0 12px 12px 0;
+}
+
+.letter-love {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  letter-spacing: 0.1em;
+  color: var(--floral-wine);
+  margin-top: 2rem;
+}
+
+.letter-paper__signature {
+  text-align: center;
+  margin-top: 1.2rem;
+}
+
+.letter-signature__text {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  line-height: 1.2;
+  color: var(--floral-wine);
+}
+
+/* ==========================================================================
+   SECCIÓN 5: UNA CANCIÓN PARA TI, MAMÁ
+   ========================================================================== */
+.music-section {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(248, 221, 229, 0.52) 0%, transparent 48%),
+    radial-gradient(circle at 80% 80%, rgba(232, 181, 196, 0.38) 0%, transparent 50%),
+    var(--ivory);
+}
+
+.music-section__container {
+  max-width: 880px;
+}
+
+.music-player {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: clamp(1.6rem, 4vw, 2.8rem);
+  align-items: center;
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #FFF9F5 0%, #FDF0F4 55%, #F8EBDD 100%);
+  border: 1.5px solid rgba(201, 164, 106, 0.45);
+  box-shadow: var(--shadow-luxe);
+}
+
+.music-player__art-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.music-player__art-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(201, 164, 106, 0.65);
+  transition: transform 0.6s ease;
+}
+
+.music-player.is-playing .music-player__art-ring {
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-player__art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--ivory);
+  box-shadow: 0 14px 34px rgba(135, 59, 89, 0.22);
+}
+
+.music-player__meta {
+  margin-bottom: 1.1rem;
+}
+
+.music-player__badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 0.35rem;
+}
+
+.music-player__track {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  line-height: 1.05;
+  color: var(--floral-wine);
+}
+
+.music-player__artist {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Animated Musical Waves */
+.soundwave {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 28px;
+  margin-bottom: 1.25rem;
+}
+
+.soundwave span {
+  display: block;
+  width: 4px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--rose-deep));
+  opacity: 0.55;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+.music-player.is-playing .soundwave span {
+  opacity: 0.95;
+  animation: waveDance 1.05s ease-in-out infinite alternate;
+}
+
+.soundwave span:nth-child(odd) { animation-duration: 0.85s; }
+.soundwave span:nth-child(3n) { animation-delay: 0.18s; }
+.soundwave span:nth-child(4n) { animation-delay: 0.34s; }
+.soundwave span:nth-child(5n) { animation-delay: 0.5s; }
+
+@keyframes waveDance {
+  0% { height: 6px; }
+  100% { height: 26px; }
+}
+
+/* Player Bar */
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.player-play-btn {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--rose-deep), var(--floral-wine));
+  color: var(--ivory);
+  box-shadow: 0 10px 24px rgba(135, 59, 89, 0.32);
+  border: 2px solid rgba(230, 206, 158, 0.65);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.player-play-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 14px 28px rgba(135, 59, 89, 0.42);
+}
+
+.player-play-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.player-play-btn .icon-pause {
+  display: none;
+}
+
+.music-player.is-playing .player-play-btn .icon-play {
+  display: none;
+}
+
+.music-player.is-playing .player-play-btn .icon-pause {
+  display: block;
+}
+
+.player-progress-group {
+  flex: 1;
+}
+
+.player-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(184, 92, 122, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.player-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--floral-wine);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 2px 8px rgba(90, 34, 57, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.player-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.player-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--floral-wine);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 2px 8px rgba(90, 34, 57, 0.35);
+}
+
+.player-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.42rem;
+}
+
+.player-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 210px;
+}
+
+.player-mute-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--floral-wine);
+  border-radius: 50%;
+  transition: background-color 0.25s ease;
+}
+
+.player-mute-btn:hover {
+  background-color: rgba(248, 221, 229, 0.65);
+}
+
+.player-mute-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.player-mute-btn .icon-vol-off {
+  display: none;
+}
+
+.player-mute-btn.is-muted .icon-vol-on {
+  display: none;
+}
+
+.player-mute-btn.is-muted .icon-vol-off {
+  display: block;
+}
+
+.player-fallback {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 221, 229, 0.48);
+  border: 1px dashed var(--gold-soft);
+}
+
+.player-fallback__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--floral-wine);
+  margin-bottom: 0.25rem;
+}
+
+.player-fallback__note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.player-fallback__note code {
+  background: rgba(255, 249, 245, 0.85);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: var(--floral-wine);
+}
+
+.music-section__quote {
+  text-align: center;
+  margin-top: 2rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  color: var(--rose-deep);
+}
+
+/* ==========================================================================
+   SECCIÓN 6: UNA MUJER VIRTUOSA (PROVERBIOS 31)
+   ========================================================================== */
+.virtuous-section {
+  background: linear-gradient(180deg, #FDF2F5 0%, var(--ivory) 50%, #F9ECE7 100%);
+}
+
+.proverb-card {
+  max-width: 780px;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.8rem);
+  padding: clamp(1.8rem, 4vw, 2.8rem) clamp(1.4rem, 4vw, 3rem);
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--ivory);
+  border: 1px solid rgba(201, 164, 106, 0.48);
+  box-shadow: var(--shadow-soft);
+}
+
+.proverb-card__verse {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.14rem, 2.3vw, 1.48rem);
+  line-height: 1.65;
+  color: var(--floral-wine);
+  margin-bottom: 0.9rem;
+}
+
+.proverb-card__ref {
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.3rem, 2.6vw, 2rem);
+}
+
+.pillar-card {
+  text-align: center;
+  padding: clamp(2rem, 4vw, 2.8rem) clamp(1.3rem, 3vw, 2rem);
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid rgba(201, 164, 106, 0.36);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-luxe);
+}
+
+.pillar-card__icon {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1.35rem;
+}
+
+.pillar-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--floral-wine);
+  margin-bottom: 0.85rem;
+}
+
+.pillar-card__text {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-muted);
+}
+
+.virtuous-section__closing {
+  text-align: center;
+  margin-top: clamp(2.5rem, 5vw, 3.6rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.4vw, 1.56rem);
+  color: var(--floral-wine);
+}
+
+/* ==========================================================================
+   SECCIÓN 7: MENSAJE FINAL — PARA SIEMPRE MI MAMÁ
+   ========================================================================== */
+.finale {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1.1rem, 4vw, 2.5rem);
+  overflow: hidden;
+  background-color: #290D1A;
+  text-align: center;
+}
+
+.finale__bg {
+  position: absolute;
+  inset: -4%;
+  background-image: url('../assets/finale-garden-bg.svg');
+  background-size: cover;
+  background-position: center;
+  animation: heroSlowBreathe 26s ease-in-out infinite alternate-reverse;
+}
+
+.finale__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(79, 27, 51, 0.35) 0%, rgba(33, 10, 21, 0.72) 82%);
+}
+
+.finale__petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.finale__content {
+  position: relative;
+  z-index: 4;
+  max-width: 880px;
+}
+
+.finale__heart {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 1.6rem;
+}
+
+.beating-heart {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(248, 221, 229, 0.55));
+  animation: heartBeat 2.2s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.14); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  56% { transform: scale(1); }
+}
+
+.finale__headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 4.1vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--ivory);
+  text-shadow: 0 4px 26px rgba(24, 6, 15, 0.65);
+  margin-bottom: 1.65rem;
+}
+
+.finale__subtext {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  line-height: 1.68;
+  color: var(--champagne);
+  max-width: 680px;
+  margin: 0 auto 1.25rem;
+}
+
+.finale__promise {
+  font-family: var(--font-script);
+  font-size: clamp(2.35rem, 5.4vw, 3.7rem);
+  line-height: 1.2;
+  color: var(--rose-pastel);
+  text-shadow: 0 0 24px rgba(201, 164, 106, 0.45);
+  margin-bottom: 1.5rem;
+}
+
+.finale__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: var(--gold-light);
+  margin-bottom: 1.35rem;
+}
+
+.finale__divider span:first-child,
+.finale__divider span:last-child {
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.finale__signature {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  margin-bottom: 2.4rem;
+}
+
+.finale__back-top {
+  display: inline-block;
+  padding: 0.72rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 206, 158, 0.55);
+  color: var(--champagne);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(255, 249, 245, 0.08);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.finale__back-top:hover {
+  background: rgba(255, 249, 245, 0.18);
+  color: var(--ivory);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   LIGHTBOX MODAL
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.2rem);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(33, 10, 21, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lightbox__dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(760px, 84vw);
+}
+
+.lightbox__img {
+  max-height: 76vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 2px solid rgba(201, 164, 106, 0.65);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+  background-color: #1F0B14;
+}
+
+.lightbox__meta {
+  margin-top: 1.1rem;
+  text-align: center;
+  color: var(--ivory);
+}
+
+.lightbox__caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.96rem, 1.8vw, 1.12rem);
+  color: var(--champagne);
+  margin-bottom: 0.35rem;
+}
+
+.lightbox__counter {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+}
+
+.lightbox__close,
+.lightbox__nav {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ivory);
+  background: rgba(255, 249, 245, 0.12);
+  border: 1px solid rgba(230, 206, 158, 0.45);
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: rgba(201, 164, 106, 0.35);
+  transform: scale(1.06);
+}
+
+.lightbox__close {
+  position: fixed;
+  top: clamp(1rem, 3vw, 1.75rem);
+  right: clamp(1rem, 3vw, 1.75rem);
+  z-index: 4;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE FIRST-CLASS EXPERIENCE)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .gallery-grid,
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-grid .memory-card:last-child,
+  .pillars-grid .pillar-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 440px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .music-player {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .soundwave {
+    justify-content: center;
+  }
+
+  .player-volume-row {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .garden-nav__toggle {
+    display: flex;
+  }
+
+  .garden-nav__links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(255, 249, 245, 0.98);
+    border-bottom: 1px solid rgba(201, 164, 106, 0.3);
+    box-shadow: 0 16px 34px rgba(90, 34, 57, 0.12);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .garden-nav__links.is-open {
+    max-height: 480px;
+  }
+
+  .garden-nav__links a {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 1.2rem;
+    border-top: 1px solid rgba(232, 181, 196, 0.25);
+  }
+
+  .gallery-grid,
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid .memory-card:last-child,
+  .pillars-grid .pillar-card:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
+
+  .photo-zoom-pill {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+
+  .butterfly {
+    width: 38px;
+    opacity: 0.55;
+  }
+
+  .lightbox__dialog {
+    flex-direction: column;
+  }
+
+  .lightbox__nav {
+    position: fixed;
+    bottom: 1.2rem;
+    z-index: 4;
+  }
+
+  .lightbox__nav--prev {
+    left: calc(50% - 64px);
+  }
+
+  .lightbox__nav--next {
+    right: calc(50% - 64px);
+  }
+
+  .lightbox__img {
+    max-height: 68vh;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .petals-layer,
+  .hero__sparkles,
+  .finale__petals {
+    display: none !important;
+  }
+
+  .reveal,
+  .letter-paper {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

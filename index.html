@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un jardín de amor para Rosa Elvira Pino de Robles — Mi madre, mi ejemplo, mi bendición y mi amor eterno." />
+  <meta name="theme-color" content="#873B59" />
+  <title>Rosa Elvira — Un Jardín de Amor para Mamá</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Google Fonts: Great Vibes, Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="cover-locked">
+  <!-- Ambient Falling Petals Canvas (subtle, non-intrusive, respects reduced motion) -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Romantic Letter-Opening Transition Curtain -->
+  <div class="gift-curtain" id="giftCurtain" aria-hidden="true">
+    <div class="gift-curtain__panel gift-curtain__panel--top"></div>
+    <div class="gift-curtain__panel gift-curtain__panel--bottom"></div>
+    <div class="gift-curtain__seal">
+      <svg viewBox="0 0 80 80" class="wax-seal-svg" aria-hidden="true">
+        <circle cx="40" cy="40" r="36" fill="url(#sealGold)" opacity="0.95" />
+        <circle cx="40" cy="40" r="30" fill="none" stroke="#FFF9F5" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+        <path d="M40 54 C40 54 24 43.5 24 33.5 C24 28.5 28 25 32.5 25 C35.8 25 38.6 27 40 29.5 C41.4 27 44.2 25 47.5 25 C52 25 56 28.5 56 33.5 C56 43.5 40 54 40 54 Z" fill="#FFF9F5" />
+        <defs>
+          <radialGradient id="sealGold" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#E5C893" />
+            <stop offset="65%" stop-color="#C9A46A" />
+            <stop offset="100%" stop-color="#9A7640" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Navigation (revealed after opening the gift) -->
+  <header class="garden-nav" id="gardenNav" aria-label="Navegación principal">
+    <div class="garden-nav__inner">
+      <a href="#portada" class="garden-nav__brand" aria-label="Volver al inicio">Rosa Elvira</a>
+      <button class="garden-nav__toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="garden-nav__links" id="navLinks">
+        <a href="#jardin">El Jardín</a>
+        <a href="#recuerdos">Recuerdos</a>
+        <a href="#carta">Mi Carta</a>
+        <a href="#cancion">Tu Canción</a>
+        <a href="#virtuosa">Mujer Virtuosa</a>
+        <a href="#para-siempre">Para Siempre</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SECCIÓN 1: PORTADA — UNA ENTRADA INOLVIDABLE
+       ===================================================================== -->
+  <section class="hero" id="portada" aria-label="Portada dedicada a Rosa Elvira Pino de Robles">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__sparkles" id="heroSparkles" aria-hidden="true"></div>
+
+    <!-- Delicate Botanical & Gold Frame -->
+    <div class="hero__frame" aria-hidden="true">
+      <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 120 120" fill="none">
+        <path d="M8 112 V24 C8 15 15 8 24 8 H112" stroke="#C9A46A" stroke-width="1.3" opacity="0.85" />
+        <path d="M16 96 V28 C16 21 21 16 28 16 H96" stroke="#F8DDE5" stroke-width="0.9" opacity="0.65" />
+        <circle cx="24" cy="24" r="4" fill="#C9A46A" opacity="0.9" />
+        <path d="M24 24 C34 14 48 16 54 24 C44 28 34 30 24 24 Z" fill="#F8DDE5" opacity="0.55" />
+        <path d="M24 24 C14 34 16 48 24 54 C28 44 30 34 24 24 Z" fill="#E8B5C4" opacity="0.55" />
+      </svg>
+      <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 120 120" fill="none">
+        <path d="M8 112 V24 C8 15 15 8 24 8 H112" stroke="#C9A46A" stroke-width="1.3" opacity="0.85" />
+        <path d="M16 96 V28 C16 21 21 16 28 16 H96" stroke="#F8DDE5" stroke-width="0.9" opacity="0.65" />
+        <circle cx="24" cy="24" r="4" fill="#C9A46A" opacity="0.9" />
+        <path d="M24 24 C34 14 48 16 54 24 C44 28 34 30 24 24 Z" fill="#F8DDE5" opacity="0.55" />
+        <path d="M24 24 C14 34 16 48 24 54 C28 44 30 34 24 24 Z" fill="#E8B5C4" opacity="0.55" />
+      </svg>
+      <svg class="corner-ornament corner-ornament--bl" viewBox="0 0 120 120" fill="none">
+        <path d="M8 112 V24 C8 15 15 8 24 8 H112" stroke="#C9A46A" stroke-width="1.3" opacity="0.85" />
+        <path d="M16 96 V28 C16 21 21 16 28 16 H96" stroke="#F8DDE5" stroke-width="0.9" opacity="0.65" />
+        <circle cx="24" cy="24" r="4" fill="#C9A46A" opacity="0.9" />
+        <path d="M24 24 C34 14 48 16 54 24 C44 28 34 30 24 24 Z" fill="#F8DDE5" opacity="0.55" />
+        <path d="M24 24 C14 34 16 48 24 54 C28 44 30 34 24 24 Z" fill="#E8B5C4" opacity="0.55" />
+      </svg>
+      <svg class="corner-ornament corner-ornament--br" viewBox="0 0 120 120" fill="none">
+        <path d="M8 112 V24 C8 15 15 8 24 8 H112" stroke="#C9A46A" stroke-width="1.3" opacity="0.85" />
+        <path d="M16 96 V28 C16 21 21 16 28 16 H96" stroke="#F8DDE5" stroke-width="0.9" opacity="0.65" />
+        <circle cx="24" cy="24" r="4" fill="#C9A46A" opacity="0.9" />
+        <path d="M24 24 C34 14 48 16 54 24 C44 28 34 30 24 24 Z" fill="#F8DDE5" opacity="0.55" />
+        <path d="M24 24 C14 34 16 48 24 54 C28 44 30 34 24 24 Z" fill="#E8B5C4" opacity="0.55" />
+      </svg>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">Un jardín de amor para mamá</p>
+
+      <blockquote class="hero__quote">
+        “Hay personas que son regalos de Dios... y tú, mamá, eres uno de los más hermosos de mi vida.”
+      </blockquote>
+
+      <div class="hero__divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-rose">✿</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <h1 class="hero__name" aria-label="ROSA ELVIRA PINO DE ROBLES">
+        Rosa Elvira Pino de Robles
+      </h1>
+
+      <p class="hero__subtitle">
+        Mi madre, mi ejemplo, mi bendición y mi amor eterno.
+      </p>
+
+      <button type="button" class="btn-gift" id="openGiftBtn">
+        <span class="btn-gift__glow" aria-hidden="true"></span>
+        <span class="btn-gift__text">ABRIR ESTE REGALO DE AMOR ❤️</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Garden Experience -->
+  <main id="mainContent">
+
+    <!-- ===================================================================
+         SECCIÓN 2: EL JARDÍN DE MAMÁ
+         =================================================================== -->
+    <section class="section garden" id="jardin" aria-labelledby="jardin-title">
+      <!-- Subtle Floating Butterflies -->
+      <div class="butterfly butterfly--left" aria-hidden="true">
+        <svg viewBox="0 0 64 48" fill="none">
+          <path class="wing-left" d="M31 24 C20 6 4 8 6 22 C8 32 20 30 31 25 Z" fill="#E8B5C4" stroke="#C9A46A" stroke-width="1" />
+          <path class="wing-left" d="M31 26 C21 29 12 37 18 42 C24 45 29 36 31 28 Z" fill="#F8DDE5" stroke="#C9A46A" stroke-width="0.9" />
+          <path class="wing-right" d="M33 24 C44 6 60 8 58 22 C56 32 44 30 33 25 Z" fill="#E8B5C4" stroke="#C9A46A" stroke-width="1" />
+          <path class="wing-right" d="M33 26 C43 29 52 37 46 42 C40 45 35 36 33 28 Z" fill="#F8DDE5" stroke="#C9A46A" stroke-width="0.9" />
+          <ellipse cx="32" cy="26" rx="1.6" ry="9" fill="#873B59" />
+        </svg>
+      </div>
+      <div class="butterfly butterfly--right" aria-hidden="true">
+        <svg viewBox="0 0 64 48" fill="none">
+          <path class="wing-left" d="M31 24 C20 6 4 8 6 22 C8 32 20 30 31 25 Z" fill="#F5E6D3" stroke="#C9A46A" stroke-width="1" />
+          <path class="wing-left" d="M31 26 C21 29 12 37 18 42 C24 45 29 36 31 28 Z" fill="#F8DDE5" stroke="#C9A46A" stroke-width="0.9" />
+          <path class="wing-right" d="M33 24 C44 6 60 8 58 22 C56 32 44 30 33 25 Z" fill="#F5E6D3" stroke="#C9A46A" stroke-width="1" />
+          <path class="wing-right" d="M33 26 C43 29 52 37 46 42 C40 45 35 36 33 28 Z" fill="#F8DDE5" stroke="#C9A46A" stroke-width="0.9" />
+          <ellipse cx="32" cy="26" rx="1.6" ry="9" fill="#873B59" />
+        </svg>
+      </div>
+
+      <div class="container garden__container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bienvenida a tu jardín</span>
+          <h2 class="section-title" id="jardin-title">El Jardín de Mamá</h2>
+          <div class="floral-separator" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 48 24" class="floral-separator__svg">
+              <path d="M4 12 C12 4 18 12 24 12 C30 12 36 4 44 12" stroke="#C9A46A" stroke-width="1.2" fill="none" />
+              <circle cx="24" cy="12" r="4" fill="#B85C7A" />
+              <circle cx="24" cy="12" r="7" fill="none" stroke="#E8B5C4" stroke-width="1" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="garden__card reveal reveal-delay-1">
+          <!-- Botanical rose & leaf crest -->
+          <div class="garden__crest" aria-hidden="true">
+            <svg viewBox="0 0 180 56" fill="none">
+              <path d="M18 30 C44 18 66 28 90 28 C114 28 136 18 162 30" stroke="#C9A46A" stroke-width="1.2" />
+              <path d="M48 25 C54 14 66 14 72 24 C63 29 54 29 48 25 Z" fill="#E8B5C4" opacity="0.65" />
+              <path d="M132 25 C126 14 114 14 108 24 C117 29 126 29 132 25 Z" fill="#E8B5C4" opacity="0.65" />
+              <circle cx="90" cy="28" r="14" fill="#F8DDE5" stroke="#C9A46A" stroke-width="1" />
+              <path d="M90 19 C95 19 98 23 98 28 C98 33 94 37 89 37 C84 37 81 33 81 28 C81 24 85 21 89 21 C92 21 94 24 94 27 C94 30 92 32 89 32 C87 32 86 30 86 28" stroke="#873B59" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <p class="garden__lead reveal reveal-delay-2">
+            “Hoy quiero detener el tiempo por un instante para recordarte cuánto te amo y lo afortunada que soy de tenerte como madre.”
+          </p>
+
+          <div class="garden__highlight reveal reveal-delay-3">
+            <span class="garden__highlight-mark" aria-hidden="true">“</span>
+            <p class="garden__highlight-text">
+              Mi historia tiene muchas bendiciones, pero una de las más grandes es poder llamarte <strong>MAMÁ</strong>.
+            </p>
+            <span class="garden__highlight-heart" aria-hidden="true">♥</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 3: GALERÍA FOTOGRÁFICA — CUATRO RECUERDOS, UN SOLO AMOR
+         =================================================================== -->
+    <section class="section gallery" id="recuerdos" aria-labelledby="recuerdos-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Cuatro recuerdos, un solo amor</span>
+          <h2 class="section-title" id="recuerdos-title">Instantes Guardados en el Corazón</h2>
+          <div class="floral-separator" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 48 24" class="floral-separator__svg">
+              <path d="M4 12 C12 4 18 12 24 12 C30 12 36 4 44 12" stroke="#C9A46A" stroke-width="1.2" fill="none" />
+              <circle cx="24" cy="12" r="4" fill="#B85C7A" />
+              <circle cx="24" cy="12" r="7" fill="none" stroke="#E8B5C4" stroke-width="1" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- PROTAGONISTA DE LA GALERÍA: mama3.jpg (Rosa Elvira sola) -->
+        <article class="featured-portrait reveal">
+          <div class="featured-portrait__backdrop" aria-hidden="true"></div>
+          <div class="featured-portrait__inner">
+            <p class="featured-portrait__kicker">Protagonista de nuestra historia</p>
+            <h3 class="featured-portrait__title">
+              LA MUJER QUE ADMIRAMOS, LA MADRE QUE AMAMOS
+            </h3>
+
+            <figure class="featured-frame">
+              <div class="featured-frame__halo" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="photo-trigger featured-frame__btn"
+                data-lightbox-index="0"
+                data-src="assets/mama3.jpg"
+                data-caption="Tu belleza no está solamente en tu sonrisa, sino en la fortaleza, nobleza y amor que llevas en el corazón."
+                aria-label="Ampliar fotografía destacada de Rosa Elvira Pino de Robles"
+              >
+                <span class="featured-frame__border" aria-hidden="true"></span>
+                <img
+                  src="assets/mama3.jpg"
+                  alt="Rosa Elvira Pino de Robles sonriendo radiante"
+                  class="featured-frame__img gallery-photo"
+                  loading="eager"
+                />
+                <span class="photo-zoom-pill" aria-hidden="true">Ver en grande</span>
+              </button>
+              <figcaption class="featured-portrait__caption">
+                “Tu belleza no está solamente en tu sonrisa, sino en la fortaleza, nobleza y amor que llevas en el corazón.”
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- COMPOSICIÓN COMPLEMENTARIA: mama1.jpg, mama2.jpg, mama4.jpg -->
+        <div class="gallery-grid" aria-label="Recuerdos en familia">
+          <figure class="memory-card reveal reveal-delay-1">
+            <button
+              type="button"
+              class="photo-trigger memory-card__media"
+              data-lightbox-index="1"
+              data-src="assets/mama1.jpg"
+              data-caption="Tu ternura infinita que abraza nuevas generaciones con amor."
+              aria-label="Ampliar primer recuerdo fotográfico"
+            >
+              <img
+                src="assets/mama1.jpg"
+                alt="Rosa Elvira compartiendo un momento lleno de ternura"
+                class="memory-card__img memory-card__img--mama1 gallery-photo"
+                loading="lazy"
+              />
+              <span class="photo-zoom-pill" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption class="memory-card__caption">
+              <span class="memory-card__tag">Ternura que abraza</span>
+              <p>El amor más dulce reflejado en cada abrazo tuyo.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal reveal-delay-2">
+            <button
+              type="button"
+              class="photo-trigger memory-card__media"
+              data-lightbox-index="2"
+              data-src="assets/mama2.jpg"
+              data-caption="Huellas de cariño que quedan para siempre en el corazón."
+              aria-label="Ampliar segundo recuerdo fotográfico"
+            >
+              <img
+                src="assets/mama2.jpg"
+                alt="Rosa Elvira recibiendo un tierno beso lleno de cariño"
+                class="memory-card__img memory-card__img--mama2 gallery-photo"
+                loading="lazy"
+              />
+              <span class="photo-zoom-pill" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption class="memory-card__caption">
+              <span class="memory-card__tag">Amor que deja huella</span>
+              <p>Cada sonrisa compartida es un tesoro que jamás se borra.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal reveal-delay-3">
+            <button
+              type="button"
+              class="photo-trigger memory-card__media"
+              data-lightbox-index="3"
+              data-src="assets/mama4.jpg"
+              data-caption="Nuestra familia reunida alrededor de tu amor y tu alegría."
+              aria-label="Ampliar cuarto recuerdo fotográfico"
+            >
+              <img
+                src="assets/mama4.jpg"
+                alt="Rosa Elvira rodeada del amor de su familia"
+                class="memory-card__img memory-card__img--mama4 gallery-photo"
+                loading="lazy"
+              />
+              <span class="photo-zoom-pill" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption class="memory-card__caption">
+              <span class="memory-card__tag">Nuestro hogar</span>
+              <p>Tu presencia es el corazón que une y llena de luz a nuestra familia.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 4: CARTA PRINCIPAL — PALABRAS QUE NACEN DEL CORAZÓN
+         =================================================================== -->
+    <section class="section letter-section" id="carta" aria-labelledby="carta-title">
+      <div class="container letter-section__container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">De mi alma para ti</span>
+          <h2 class="section-title" id="carta-title">UNAS PALABRAS QUE NACEN DE MI CORAZÓN...</h2>
+          <div class="floral-separator" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 48 24" class="floral-separator__svg">
+              <path d="M4 12 C12 4 18 12 24 12 C30 12 36 4 44 12" stroke="#C9A46A" stroke-width="1.2" fill="none" />
+              <circle cx="24" cy="12" r="4" fill="#B85C7A" />
+              <circle cx="24" cy="12" r="7" fill="none" stroke="#E8B5C4" stroke-width="1" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Parchment Letter with Envelope Unfold Animation -->
+        <div class="letter-envelope reveal" id="letterEnvelope">
+          <div class="letter-envelope__flap" aria-hidden="true">
+            <div class="letter-envelope__seal">♥</div>
+          </div>
+
+          <article class="letter-paper">
+            <div class="letter-paper__header">
+              <span class="letter-paper__date">Para Rosa Elvira Pino de Robles</span>
+              <span class="letter-paper__ornament" aria-hidden="true">❦</span>
+            </div>
+
+            <div class="letter-paper__body">
+              <p>
+                Mamita, no sabes <mark class="letter-highlight">cuán bendecida me siento de tenerte</mark> en mi vida. Cada día que pasa agradezco más a Dios por el regalo maravilloso de ser tu hija.
+              </p>
+
+              <p class="letter-ribbon" aria-hidden="true">
+                <span>♥</span> “Qué bendecida me siento de tenerte.” <span>♥</span>
+              </p>
+
+              <p>
+                Gracias por todo el amor que me das, por motivarme, por tus consejos y por enseñarme a mirar de frente las realidades duras de la vida. Gracias por ser ese abrazo que sostiene, esa voz que orienta y esa presencia que nunca deja de acompañarme.
+              </p>
+
+              <p>
+                Gracias especialmente por todo el apoyo, el amor y el cuidado que les brindas a John y Antonella. Quiero que sepas que ellos también son profundamente agradecidos por tener una abuela como tú. Ese amor que les entregas deja huellas hermosas en sus corazones.
+              </p>
+
+              <div class="letter-mini-divider" aria-hidden="true">
+                <span></span><em>✿</em><span></span>
+              </div>
+
+              <p>
+                Como madre eres un ejemplo. Cuando pienso en la mujer virtuosa de la que habla la Biblia en Proverbios 31, pienso en ti.
+              </p>
+
+              <p>
+                <mark class="letter-highlight">Eres una mujer digna de admiración</mark>, no solamente por la madre que eres, sino también por tu trayectoria, tu profesionalismo, tu fortaleza y esa capacidad de salir adelante.
+              </p>
+
+              <p>
+                Mamá, te admiro, te respeto y <mark class="letter-highlight">me siento orgullosa de ti</mark>.
+              </p>
+
+              <p class="letter-callout">
+                Si pudiera volver a elegir, <mark class="letter-highlight letter-highlight--grand">le pediría nuevamente a Dios que me permitiera nacer de ti.</mark>
+              </p>
+
+              <p>
+                Gracias por tanto, mamita. Que nunca dudes de lo inmensamente amada que eres.
+              </p>
+
+              <p class="letter-love">
+                <strong>TE AMO INFINITAMENTE.</strong>
+              </p>
+            </div>
+
+            <footer class="letter-paper__signature">
+              <div class="letter-mini-divider" aria-hidden="true">
+                <span></span><em>♥</em><span></span>
+              </div>
+              <p class="letter-signature__text">Tu hija, que se siente bendecida de tenerte.</p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 5: UNA CANCIÓN PARA TI, MAMÁ
+         =================================================================== -->
+    <section class="section music-section" id="cancion" aria-labelledby="cancion-title">
+      <div class="container music-section__container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Melodía hecha de amor</span>
+          <h2 class="section-title" id="cancion-title">UNA CANCIÓN PARA TI, MAMÁ...</h2>
+          <p class="section-intro">
+            “Porque hay sentimientos que las palabras no alcanzan a expresar... y por eso hoy quiero regalarte una canción.”
+          </p>
+        </div>
+
+        <div class="music-player reveal reveal-delay-1" id="musicPlayer">
+          <div class="music-player__art-wrap">
+            <div class="music-player__art-ring" aria-hidden="true"></div>
+            <img
+              src="assets/music-roses.svg"
+              alt="Arreglo floral de rosas rosadas"
+              class="music-player__art"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="music-player__controls-wrap">
+            <div class="music-player__meta">
+              <span class="music-player__badge">Dedicada con amor</span>
+              <h3 class="music-player__track">Para Rosa Elvira</h3>
+              <p class="music-player__artist">Un regalo musical de tu hija</p>
+            </div>
+
+            <!-- Animated Musical Soundwaves -->
+            <div class="soundwave" id="soundwave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- HTML5 Audio Element (NO autoplay) -->
+            <audio id="mamaAudio" preload="metadata">
+              <source src="assets/cancion-para-mama.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio HTML5.
+            </audio>
+
+            <!-- Custom Interactive Controls -->
+            <div class="player-bar" id="playerControls">
+              <button
+                type="button"
+                class="player-play-btn"
+                id="playPauseBtn"
+                aria-label="Reproducir canción"
+                aria-pressed="false"
+              >
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                </svg>
+              </button>
+
+              <div class="player-progress-group">
+                <input
+                  type="range"
+                  id="progressBar"
+                  class="player-range player-range--progress"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label="Progreso de la canción"
+                />
+                <div class="player-times">
+                  <span id="currentTime">0:00</span>
+                  <span id="durationTime">0:00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="player-volume-row" id="volumeRow">
+              <button type="button" class="player-mute-btn" id="muteBtn" aria-label="Silenciar o activar sonido">
+                <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              </button>
+              <input
+                type="range"
+                id="volumeSlider"
+                class="player-range player-range--volume"
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.85"
+                aria-label="Control de volumen"
+              />
+            </div>
+
+            <!-- Graceful Fallback Message (shown only if MP3 is missing or unavailable) -->
+            <div class="player-fallback" id="audioFallback" hidden role="status">
+              <p class="player-fallback__title">Tu canción especial se está preparando con todo mi amor 🌹</p>
+              <p class="player-fallback__note">
+                Cuando el archivo <code>assets/cancion-para-mama.mp3</code> esté en su carpeta, podrás escucharla aquí mismo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="music-section__quote reveal reveal-delay-2">
+          “Esta canción lleva un pedacito de todo lo que siento por ti.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 6: UNA MUJER VIRTUOSA (PROVERBIOS 31)
+         =================================================================== -->
+    <section class="section virtuous-section" id="virtuosa" aria-labelledby="virtuosa-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Inspiración y legado</span>
+          <h2 class="section-title" id="virtuosa-title">UNA MUJER VIRTUOSA, UNA VIDA DIGNA DE ADMIRAR</h2>
+          <div class="floral-separator" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 48 24" class="floral-separator__svg">
+              <path d="M4 12 C12 4 18 12 24 12 C30 12 36 4 44 12" stroke="#C9A46A" stroke-width="1.2" fill="none" />
+              <circle cx="24" cy="12" r="4" fill="#B85C7A" />
+              <circle cx="24" cy="12" r="7" fill="none" stroke="#E8B5C4" stroke-width="1" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <blockquote class="proverb-card reveal reveal-delay-1">
+          <p class="proverb-card__verse">
+            “Mujer virtuosa, ¿quién la hallará? Porque su estima sobrepasa largamente a la de las piedras preciosas.”
+          </p>
+          <cite class="proverb-card__ref">— Proverbios 31:10</cite>
+        </blockquote>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1: LA MADRE -->
+          <article class="pillar-card reveal reveal-delay-1">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="34" fill="#FFF9F5" stroke="#C9A46A" stroke-width="1.2" />
+                <path d="M40 56 C40 56 22 44.5 22 33 C22 27.5 26.5 23.5 31.5 23.5 C35 23.5 38.2 25.5 40 28.5 C41.8 25.5 45 23.5 48.5 23.5 C53.5 23.5 58 27.5 58 33 C58 44.5 40 56 40 56 Z" fill="#F8DDE5" stroke="#B85C7A" stroke-width="1.5" />
+                <path d="M40 21 C42 15 47 14 49 17 C46 21 43 22 40 21 Z" fill="#E8B5C4" />
+                <path d="M40 21 C38 15 33 14 31 17 C34 21 37 22 40 21 Z" fill="#E8B5C4" />
+              </svg>
+            </div>
+            <h3 class="pillar-card__title">LA MADRE</h3>
+            <p class="pillar-card__text">
+              Por su amor incondicional, sus enseñanzas y su entrega.
+            </p>
+          </article>
+
+          <!-- Pillar 2: LA MUJER -->
+          <article class="pillar-card reveal reveal-delay-2">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="34" fill="#FFF9F5" stroke="#C9A46A" stroke-width="1.2" />
+                <circle cx="40" cy="36" r="13" fill="#F8DDE5" stroke="#B85C7A" stroke-width="1.4" />
+                <path d="M40 27 C45 27 48 31 48 36 C48 41 44 45 39 45 C34 45 31 41 31 36 C31 32 34.5 29 38.5 29 C41.5 29 44 31.5 44 34.5 C44 37.5 41.5 39.5 39 39.5 C37 39.5 35.5 38 35.5 36" stroke="#873B59" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M40 49 V62" stroke="#C9A46A" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M40 55 C34 52 29 53 27 57 C32 59 36 58 40 55 Z" fill="#E8B5C4" />
+                <path d="M40 55 C46 52 51 53 53 57 C48 59 44 58 40 55 Z" fill="#E8B5C4" />
+              </svg>
+            </div>
+            <h3 class="pillar-card__title">LA MUJER</h3>
+            <p class="pillar-card__text">
+              Por su fortaleza, valentía, dignidad y capacidad de superar las dificultades.
+            </p>
+          </article>
+
+          <!-- Pillar 3: LA PROFESIONAL -->
+          <article class="pillar-card reveal reveal-delay-3">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="34" fill="#FFF9F5" stroke="#C9A46A" stroke-width="1.2" />
+                <path d="M40 19 L44.5 32 L58 34 L48 43 L50.5 57 L40 50 L29.5 57 L32 43 L22 34 L35.5 32 Z" fill="#F8DDE5" stroke="#B85C7A" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="40" cy="39" r="5" fill="#C9A46A" opacity="0.85" />
+              </svg>
+            </div>
+            <h3 class="pillar-card__title">LA PROFESIONAL</h3>
+            <p class="pillar-card__text">
+              Por su trayectoria, preparación, dedicación y ejemplo.
+            </p>
+          </article>
+        </div>
+
+        <p class="virtuous-section__closing reveal">
+          “Mamá, eres inspiración dentro y fuera de nuestro hogar.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 7: MENSAJE FINAL — PARA SIEMPRE MI MAMÁ
+         =================================================================== -->
+    <section class="finale" id="para-siempre" aria-labelledby="finale-title">
+      <div class="finale__bg" aria-hidden="true"></div>
+      <div class="finale__overlay" aria-hidden="true"></div>
+      <div class="finale__petals" id="finalePetals" aria-hidden="true"></div>
+
+      <div class="container finale__content">
+        <div class="finale__heart reveal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="beating-heart">
+            <path d="M32 55 C32 55 8 39.5 8 22.5 C8 14.5 14.5 8.5 22 8.5 C26.8 8.5 30.8 11.2 32 15 C33.2 11.2 37.2 8.5 42 8.5 C49.5 8.5 56 14.5 56 22.5 C56 39.5 32 55 32 55 Z" fill="url(#heartGrad)" />
+            <defs>
+              <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8DDE5" />
+                <stop offset="50%" stop-color="#E8B5C4" />
+                <stop offset="100%" stop-color="#C9A46A" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h2 class="finale__headline reveal reveal-delay-1" id="finale-title">
+          SI DIOS ME DIERA MIL VIDAS, EN TODAS VOLVERÍA A ELEGIRTE COMO MI MAMÁ.
+        </h2>
+
+        <p class="finale__subtext reveal reveal-delay-2">
+          Gracias por existir, Rosa Elvira. Eres uno de los regalos más hermosos que Dios me ha dado.
+        </p>
+
+        <p class="finale__promise reveal reveal-delay-2">
+          Te amo hoy, mañana y siempre.
+        </p>
+
+        <div class="finale__divider" aria-hidden="true">
+          <span></span><span>✿</span><span></span>
+        </div>
+
+        <p class="finale__signature reveal reveal-delay-3">
+          Con todo mi amor, tu hija.
+        </p>
+
+        <a href="#jardin" class="finale__back-top reveal reveal-delay-3">
+          Volver a recorrer el jardín ↑
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL PARA LA GALERÍA FOTOGRÁFICA
+       ===================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías" hidden>
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Cerrar galería">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Fotografía anterior">
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+
+      <figure class="lightbox__figure">
+        <img src="" alt="" id="lightboxImg" class="lightbox__img" />
+        <figcaption class="lightbox__meta">
+          <p id="lightboxCaption" class="lightbox__caption"></p>
+          <span id="lightboxCounter" class="lightbox__counter">1 / 4</span>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Fotografía siguiente">
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>
